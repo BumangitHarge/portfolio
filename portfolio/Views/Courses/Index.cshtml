@@ -5,12 +5,221 @@
     bool isOwner = User.IsInRole("Owner");
 }
 
-<div class="container mt-5">
+<style>
+    .courses-page {
+        color: #E5EAF1;
+        padding-top: 25px;
+        padding-bottom: 45px;
+    }
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    /* Page heading */
+    .courses-heading {
+        margin-bottom: 35px;
+    }
+
+        .courses-heading h1 {
+            color: #F8FAFC;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .courses-heading p {
+            color: #AAB7C7 !important;
+            font-size: 1rem;
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+
+    /* Add course button */
+    .add-course-btn {
+        background: linear-gradient(135deg, #2563EB, #1D4ED8);
+        color: #FFFFFF;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: 9px;
+        padding: 11px 19px;
+        font-weight: 700;
+        transition: all 0.25s ease;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+        .add-course-btn:hover {
+            background: linear-gradient(135deg, #38BDF8, #2563EB);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(37, 99, 235, 0.25);
+        }
+
+    /* Alert messages */
+    .courses-page .alert {
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 25px;
+    }
+
+    .courses-page .alert-success {
+        background: rgba(34, 197, 94, 0.10);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #86EFAC;
+    }
+
+    .courses-page .alert-danger {
+        background: rgba(239, 68, 68, 0.10);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #FCA5A5;
+    }
+
+    /* Course cards */
+    .course-card {
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #0B1D34, #102640);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .course-card::before {
+            content: "";
+            display: block;
+            height: 5px;
+            background: linear-gradient(90deg, #2563EB, #38BDF8, #BAE6FD);
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-card .card-body {
+            padding: 27px;
+            display: flex;
+            flex-direction: column;
+        }
+
+    /* Course code badge */
+    .course-code-badge {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        background: rgba(37, 99, 235, 0.15);
+        color: cyan;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        border-radius: 6px;
+        padding: 7px 11px;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.7px;
+        margin-bottom: 19px;
+    }
+
+    /* Course name and description */
+    .course-card .card-title {
+        color: #F8FAFC;
+        font-size: 1.2rem;
+        font-weight: 750;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+
+    .course-card .card-text {
+        color: #AAB7C7 !important;
+        font-size: 0.94rem;
+        line-height: 1.8;
+        margin-bottom: 0;
+        flex-grow: 1;
+    }
+
+    /* Owner controls */
+    .course-card-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(148, 163, 184, 0.17);
+    }
+
+        .course-card-actions .btn {
+            flex: 1;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+    .course-edit-btn {
+        background: rgba(37, 99, 235, 0.15);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #7DD3FC;
+    }
+
+        .course-edit-btn:hover {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #FFFFFF;
+        }
+
+    .course-delete-btn {
+        background: rgba(239, 68, 68, 0.10);
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        color: #FCA5A5;
+    }
+
+        .course-delete-btn:hover {
+            background: #DC2626;
+            border-color: #DC2626;
+            color: #FFFFFF;
+        }
+
+    /* Responsive design */
+    @@media (max-width: 768px) {
+        .courses-page {
+            padding-top: 15px;
+        }
+
+        .courses-heading {
+            margin-bottom: 28px;
+        }
+
+        .course-card .card-body {
+            padding: 23px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .courses-heading {
+            align-items: flex-start !important;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .add-course-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .course-card,
+        .add-course-btn,
+        .course-card-actions .btn {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="container courses-page">
+
+    <div class="d-flex justify-content-between align-items-center courses-heading">
         <div>
-            <h1 class="fw-bold">My Courses</h1>
-            <p class="text-muted">
+            <h1>My Courses</h1>
+            <p>
                 The courses I have taken throughout my Computer Science journey.
             </p>
         </div>
@@ -19,7 +228,7 @@
         {
             <a asp-controller="Editor"
                asp-action="CreateCourse"
-               class="btn btn-primary">
+               class="btn add-course-btn">
                 + Add Course
             </a>
         }
@@ -39,42 +248,44 @@
         </div>
     }
 
-    <div class="row">
+    <div class="row g-4">
         @foreach (var course in Model)
         {
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100 shadow-sm">
+            <div class="col-md-6 col-lg-4">
+                <div class="card course-card">
                     <div class="card-body">
-                        <span class="badge bg-primary mb-2">
+
+                        <span class="course-code-badge">
                             @course.CourseCode
                         </span>
 
-                        <h5 class="card-title fw-bold">
+                        <h5 class="card-title">
                             @course.CourseName
                         </h5>
 
-                        <p class="card-text text-muted">
+                        <p class="card-text">
                             @(course.Description ?? "Course description coming soon.")
                         </p>
 
                         @if (isOwner)
                         {
-                            <div class="d-flex gap-2 mt-3">
+                            <div class="course-card-actions">
                                 <a asp-controller="Editor"
                                    asp-action="EditCourse"
                                    asp-route-id="@course.CourseId"
-                                   class="btn btn-sm btn-warning">
+                                   class="btn course-edit-btn">
                                     Edit
                                 </a>
 
                                 <a asp-controller="Editor"
                                    asp-action="DeleteCourse"
                                    asp-route-id="@course.CourseId"
-                                   class="btn btn-sm btn-danger">
+                                   class="btn course-delete-btn">
                                     Delete
                                 </a>
                             </div>
                         }
+
                     </div>
                 </div>
             </div>
