@@ -1,0 +1,46 @@
+﻿@model List<portfolio.Models.Course>
+
+@{
+    ViewData["Title"] = "Editor Dashboard";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-2">Editor Dashboard</h1>
+    <p class="text-muted mb-4">
+        Manage the courses and projects displayed on your portfolio.
+    </p>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Manage Courses</h4>
+                    <p class="card-text">
+                        Add, edit, and delete the courses in your portfolio.
+                    </p>
+                    <a asp-controller="Editor"
+                       asp-action="Courses"
+                       class="btn btn-primary">
+                        Manage Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Manage Projects</h4>
+                    <p class="card-text">
+                        Manage your portfolio projects and their images.
+                    </p>
+                    <a asp-controller="Editor"
+                       asp-action="Projects"
+                       class="btn btn-primary">
+                        Manage Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

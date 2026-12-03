@@ -1,8 +1,76 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
+
+    var courses = ViewBag.Courses;
+    var projects = ViewBag.Projects;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+
+    <section class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Welcome to My Portfolio</h1>
+        <p class="lead text-muted">
+            My academic journey, courses, and projects as a Computer Science student.
+        </p>
+    </section>
+
+    <hr class="my-5" />
+
+    <section class="mb-5">
+        <h2 class="fw-bold mb-3">About Me</h2>
+        <p>
+            I am a Computer Science student at the University of Baguio.
+            This portfolio showcases the courses I have taken and the projects
+            I have developed throughout my academic journey.
+        </p>
+    </section>
+
+    <section class="mb-5">
+        <h2 class="fw-bold mb-3">My Projects</h2>
+
+        <div class="row">
+            @foreach (var project in projects)
+            {
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">
+                                @project.ProjectName
+                            </h5>
+
+                            <p class="card-text text-muted">
+                                @(project.Description ?? "Project description coming soon.")
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <h2 class="fw-bold mb-3">My Courses</h2>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var course in courses)
+                    {
+                        <tr>
+                            <td>@course.CourseCode</td>
+                            <td>@course.CourseName</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
 </div>

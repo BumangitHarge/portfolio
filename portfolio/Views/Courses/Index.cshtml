@@ -1,0 +1,84 @@
+﻿@model List<portfolio.Models.Course>
+
+@{
+    ViewData["Title"] = "My Courses";
+    bool isOwner = User.IsInRole("Owner");
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">My Courses</h1>
+            <p class="text-muted">
+                The courses I have taken throughout my Computer Science journey.
+            </p>
+        </div>
+
+        @if (isOwner)
+        {
+            <a asp-controller="Editor"
+               asp-action="CreateCourse"
+               class="btn btn-primary">
+                + Add Course
+            </a>
+        }
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var course in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">
+                            @course.CourseCode
+                        </span>
+
+                        <h5 class="card-title fw-bold">
+                            @course.CourseName
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            @(course.Description ?? "Course description coming soon.")
+                        </p>
+
+                        @if (isOwner)
+                        {
+                            <div class="d-flex gap-2 mt-3">
+                                <a asp-controller="Editor"
+                                   asp-action="EditCourse"
+                                   asp-route-id="@course.CourseId"
+                                   class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+
+                                <a asp-controller="Editor"
+                                   asp-action="DeleteCourse"
+                                   asp-route-id="@course.CourseId"
+                                   class="btn btn-sm btn-danger">
+                                    Delete
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

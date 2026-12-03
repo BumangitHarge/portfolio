@@ -1,0 +1,135 @@
+﻿@model List<portfolio.Models.Project>
+
+@{
+    ViewData["Title"] = "My Projects";
+
+    bool isOwner = User.IsInRole("Owner");
+
+    var projectImages =
+        ViewBag.ProjectImages as Dictionary<long, List<string>>
+        ?? new Dictionary<long, List<string>>();
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">My Projects</h1>
+            <p class="text-muted">
+                A collection of projects I have developed throughout my academic journey.
+            </p>
+        </div>
+
+        @if (isOwner)
+        {
+            <a asp-controller="Editor"
+               asp-action="CreateProject"
+               class="btn btn-primary">
+                + Add Project
+            </a>
+        }
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var project in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+
+                    @if (projectImages.TryGetValue(project.ProjectId, out var images)
+                         && images.Count > 0)
+                    {
+                        <div id="projectCarousel@(project.ProjectId)"
+                             class="carousel slide">
+
+                            <div class="carousel-inner">
+                                @for (int i = 0; i < images.Count; i++)
+                                {
+                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                                        <img src="@images[i]"
+                                             class="d-block w-100"
+                                             style="height: 280px; object-fit: cover;"
+                                             alt="@project.ProjectName image" />
+                                    </div>
+                                }
+                            </div>
+
+                            @if (images.Count > 1)
+                            {
+                                <button class="carousel-control-prev"
+                                        type="button"
+                                        data-bs-target="#projectCarousel@(project.ProjectId)"
+                                        data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+
+                                <button class="carousel-control-next"
+                                        type="button"
+                                        data-bs-target="#projectCarousel@(project.ProjectId)"
+                                        data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            }
+                        </div>
+                    }
+
+                    <div class="card-body">
+
+                        <h4 class="card-title fw-bold">
+                            @project.ProjectName
+                        </h4>
+
+                        <p class="text-muted">
+                            @(project.Description ?? "Project description coming soon.")
+                        </p>
+
+                        @if (!string.IsNullOrWhiteSpace(project.VideoUrl))
+                        {
+                            <a href="@project.VideoUrl"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-primary">
+                                View Project Video
+                            </a>
+                        }
+
+                        @if (isOwner)
+                        {
+                            <div class="d-flex gap-2 mt-3">
+                                <a asp-controller="Editor"
+                                   asp-action="EditProject"
+                                   asp-route-id="@project.ProjectId"
+                                   class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+
+                                <a asp-controller="Editor"
+                                   asp-action="DeleteProject"
+                                   asp-route-id="@project.ProjectId"
+                                   class="btn btn-sm btn-danger">
+                                    Delete
+                                </a>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

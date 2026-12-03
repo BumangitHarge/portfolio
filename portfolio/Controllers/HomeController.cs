@@ -1,25 +1,26 @@
 using Microsoft.AspNetCore.Mvc;
-using portfolio.Models;
-using System.Diagnostics;
+using portfolio.Data;
 
-namespace portfolio.Controllers
+namespace portfolio.Controllers;
+
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    private readonly CourseRepository _courseRepository;
+    private readonly ProjectRepository _projectRepository;
+
+    public HomeController(
+        CourseRepository courseRepository,
+        ProjectRepository projectRepository)
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        _courseRepository = courseRepository;
+        _projectRepository = projectRepository;
+    }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+    public async Task<IActionResult> Index()
+    {
+        ViewBag.Courses = await _courseRepository.GetAllAsync();
+        ViewBag.Projects = await _projectRepository.GetAllAsync();
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        return View();
     }
 }

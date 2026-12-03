@@ -1,0 +1,52 @@
+﻿@model portfolio.Models.Course
+
+@{
+    ViewData["Title"] = "Delete Course";
+}
+
+<div class="container mt-4">
+    <div class="mb-4">
+        <h1>Delete Course</h1>
+        <p class="text-muted">Review the course before confirming deletion.</p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="alert alert-warning">
+                Are you sure you want to delete this course?
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-3">Course Code</dt>
+                <dd class="col-sm-9">@Model.CourseCode</dd>
+
+                <dt class="col-sm-3">Course Name</dt>
+                <dd class="col-sm-9">@Model.CourseName</dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">
+                    @(string.IsNullOrWhiteSpace(Model.Description)
+                        ? "—"
+                        : Model.Description)
+                </dd>
+            </dl>
+
+            <form asp-controller="Editor"
+                  asp-action="DeleteCourse"
+                  method="post">
+
+                <input type="hidden" asp-for="CourseId" />
+
+                <button type="submit" class="btn btn-danger">
+                    Confirm Delete
+                </button>
+
+                <a asp-controller="Editor"
+                   asp-action="Courses"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
