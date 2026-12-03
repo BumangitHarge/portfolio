@@ -50,9 +50,28 @@
             box-shadow: 0 4px 18px rgba(11, 22, 40, 0.12);
         }
 
-            .main-navbar .navbar-collapse {
-                align-items: center;
-            }
+                .main-navbar .navbar-collapse {
+                    align-items: center;
+                    justify-content: space-between;
+                }
+
+                .main-navbar .login-button {
+                    color: #FFFFFF !important;
+                    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+                    border: 1px solid rgba(56, 189, 248, 0.4);
+                    border-radius: 8px;
+                    padding: 10px 23px !important;
+                    margin-left: 12px;
+                    font-weight: 700;
+                    transition: all 0.25s ease;
+                }
+
+                    .main-navbar .login-button:hover {
+                        color: #FFFFFF !important;
+                        background: linear-gradient(135deg, #38BDF8, #2563EB);
+                        transform: translateY(-2px);
+                        box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+                    }
 
             .main-navbar .navbar-nav {
                 gap: 8px;
@@ -188,7 +207,7 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-center">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav">
                         <li class="nav-item">
                             <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
@@ -215,7 +234,7 @@
                         </li>
                     </ul>
 
-                    <ul class="navbar-nav ms-sm-3">
+                    <ul class="navbar-nav ms-sm-auto">
                         @if (User.Identity?.IsAuthenticated == true &&
                              User.IsInRole("Owner"))
                         {
@@ -239,7 +258,7 @@
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link"
+                                <a class="nav-link login-button @(ViewContext.RouteData.Values["controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["action"]?.ToString() == "Login" ? "active" : "")"
                                    asp-controller="Account"
                                    asp-action="Login">Login</a>
                             </li>

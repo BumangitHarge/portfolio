@@ -1,17 +1,170 @@
-﻿@model portfolio.Models.Course
+﻿
+@model portfolio.Models.Course
 
 @{
     ViewData["Title"] = "Edit Course";
 }
 
-<div class="container mt-4">
-    <div class="mb-4">
+<style>
+    .editor-form-page {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 15px 0 35px;
+    }
+
+    .editor-form-heading {
+        margin-bottom: 28px;
+    }
+
+    .editor-form-heading h1 {
+        color: #F8FAFC;
+        font-size: 2rem;
+        font-weight: 750;
+        margin-bottom: 9px;
+    }
+
+    .editor-form-heading p {
+        color: #AAB7C7;
+        margin: 0;
+    }
+
+    .editor-form-card {
+        background: linear-gradient(145deg, #0B1D34, #0A192B);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+    }
+
+    .editor-form-accent {
+        height: 5px;
+        background: linear-gradient(90deg, #2563EB, #38BDF8);
+    }
+
+    .editor-form-body {
+        padding: 35px;
+    }
+
+    .editor-form-label {
+        display: block;
+        color: #E5EAF1;
+        font-weight: 650;
+        font-size: 0.92rem;
+        margin-bottom: 9px;
+    }
+
+    .editor-form-input {
+        width: 100%;
+        color: #F8FAFC;
+        background: #061426;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 9px;
+        padding: 12px 15px;
+        transition: all 0.2s ease;
+    }
+
+    .editor-form-input:focus {
+        color: #F8FAFC;
+        background: #061426;
+        border-color: #38BDF8;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
+
+    .editor-form-field {
+        margin-bottom: 24px;
+    }
+
+    .editor-validation-summary {
+        color: #FCA5A5;
+        background: rgba(220, 38, 38, 0.12);
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        border-radius: 9px;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+    }
+
+    .editor-validation-summary:empty {
+        display: none;
+    }
+
+    .editor-validation {
+        display: block;
+        color: #FCA5A5;
+        font-size: 0.85rem;
+        margin-top: 7px;
+    }
+
+    .editor-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 8px;
+    }
+
+    .editor-save-button {
+        border: none;
+        border-radius: 9px;
+        padding: 12px 24px;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #2563EB, #1D4ED8);
+        font-weight: 700;
+        transition: all 0.2s ease;
+    }
+
+    .editor-save-button:hover {
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #38BDF8, #2563EB);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(37, 99, 235, 0.22);
+    }
+
+    .editor-cancel-button {
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 9px;
+        padding: 12px 24px;
+        color: #DCE6F2;
+        background: rgba(148, 163, 184, 0.08);
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .editor-cancel-button:hover {
+        color: #FFFFFF;
+        background: rgba(148, 163, 184, 0.17);
+        border-color: rgba(148, 163, 184, 0.5);
+    }
+
+    @@media (max-width: 576px) {
+        .editor-form-body {
+            padding: 25px 20px;
+        }
+
+        .editor-form-heading h1 {
+            font-size: 1.7rem;
+        }
+
+        .editor-form-actions > * {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="container editor-form-page">
+
+    <div class="editor-form-heading">
         <h1>Edit Course</h1>
-        <p class="text-muted">Update the details of this course.</p>
+        <p>Update the details of this course.</p>
     </div>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <div class="editor-form-card">
+
+        <div class="editor-form-accent"></div>
+
+        <div class="editor-form-body">
+
             <form asp-controller="Editor"
                   asp-action="EditCourse"
                   method="post">
@@ -19,50 +172,62 @@
                 <input type="hidden" asp-for="CourseId" />
 
                 <div asp-validation-summary="ModelOnly"
-                     class="alert alert-danger">
+                     class="editor-validation-summary">
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="CourseCode" class="form-label">
+                <div class="editor-form-field">
+                    <label asp-for="CourseCode" class="editor-form-label">
                         Course Code
                     </label>
-                    <input asp-for="CourseCode" class="form-control" />
+
+                    <input asp-for="CourseCode"
+                           class="editor-form-input" />
+
                     <span asp-validation-for="CourseCode"
-                          class="text-danger"></span>
+                          class="editor-validation"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="CourseName" class="form-label">
+                <div class="editor-form-field">
+                    <label asp-for="CourseName" class="editor-form-label">
                         Course Name
                     </label>
-                    <input asp-for="CourseName" class="form-control" />
+
+                    <input asp-for="CourseName"
+                           class="editor-form-input" />
+
                     <span asp-validation-for="CourseName"
-                          class="text-danger"></span>
+                          class="editor-validation"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Description" class="form-label">
+                <div class="editor-form-field">
+                    <label asp-for="Description" class="editor-form-label">
                         Description
                     </label>
+
                     <textarea asp-for="Description"
-                              class="form-control"
-                              rows="4"></textarea>
+                              class="editor-form-input"
+                              rows="5"></textarea>
+
                     <span asp-validation-for="Description"
-                          class="text-danger"></span>
+                          class="editor-validation"></span>
                 </div>
 
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">
+                <div class="editor-form-actions">
+
+                    <button type="submit" class="editor-save-button">
                         Save Changes
                     </button>
 
                     <a asp-controller="Courses"
                        asp-action="Index"
-                       class="btn btn-secondary">
+                       class="editor-cancel-button">
                         Cancel
                     </a>
+
                 </div>
+
             </form>
+
         </div>
     </div>
 </div>

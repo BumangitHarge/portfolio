@@ -10,12 +10,420 @@
         ?? new Dictionary<long, List<string>>();
 }
 
-<div class="container mt-5">
+<style>
+    .projects-page {
+        color: #E5EAF1;
+        padding-top: 25px;
+        padding-bottom: 45px;
+    }
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    .projects-heading {
+        margin-bottom: 35px;
+    }
+
+        .projects-heading h1 {
+            color: #F8FAFC;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .projects-heading p {
+            color: #AAB7C7 !important;
+            font-size: 1rem;
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+
+    .add-project-btn {
+        background: linear-gradient(135deg, #2563EB, #1D4ED8);
+        color: #FFFFFF;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: 9px;
+        padding: 11px 19px;
+        font-weight: 700;
+        transition: all 0.25s ease;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+        .add-project-btn:hover {
+            background: linear-gradient(135deg, #38BDF8, #2563EB);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(37, 99, 235, 0.25);
+        }
+
+    .projects-page .alert {
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 25px;
+    }
+
+    .projects-page .alert-success {
+        background: rgba(34, 197, 94, 0.10);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #86EFAC;
+    }
+
+    .projects-page .alert-danger {
+        background: rgba(239, 68, 68, 0.10);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #FCA5A5;
+    }
+
+    /* Project cards */
+    .project-card {
+        height: 100%;
+        background: linear-gradient(145deg, #0B1D34, #102640);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+    .project-open-button {
+        display: block;
+        width: 100%;
+        padding: 0;
+        text-align: left;
+        color: inherit;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    .project-card-image {
+        position: relative;
+        height: 250px;
+        background: #061426;
+        overflow: hidden;
+    }
+
+        .project-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+    .project-card:hover .project-card-image img {
+        transform: scale(1.05);
+    }
+
+    .project-card-image-placeholder {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #38BDF8;
+        font-size: 3rem;
+    }
+
+    .project-image-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 20px;
+        background: linear-gradient(transparent 45%, rgba(6, 20, 38, 0.85));
+    }
+
+    .project-view-label {
+        color: #FFFFFF;
+        background: rgba(37, 99, 235, 0.9);
+        border: 1px solid rgba(125, 211, 252, 0.4);
+        border-radius: 8px;
+        padding: 9px 17px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        transition: background 0.2s ease;
+    }
+
+    .project-open-button:hover .project-view-label {
+        background: #0284C7;
+    }
+
+    .project-card-body {
+        padding: 24px;
+    }
+
+    .project-card h4 {
+        color: #F8FAFC;
+        font-size: 1.25rem;
+        font-weight: 750;
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+
+    .project-card-description {
+        color: #AAB7C7 !important;
+        font-size: 0.93rem;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* Owner controls */
+    .project-card-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 17px;
+        border-top: 1px solid rgba(148, 163, 184, 0.17);
+    }
+
+        .project-card-actions .btn {
+            flex: 1;
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+    .project-edit-btn {
+        background: rgba(37, 99, 235, 0.15);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #7DD3FC;
+    }
+
+        .project-edit-btn:hover {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #FFFFFF;
+        }
+
+    .project-delete-btn {
+        background: rgba(239, 68, 68, 0.10);
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        color: #FCA5A5;
+    }
+
+        .project-delete-btn:hover {
+            background: #DC2626;
+            border-color: #DC2626;
+            color: #FFFFFF;
+        }
+
+    /* Project modal */
+    .project-modal .modal-dialog {
+        max-width: 1050px;
+    }
+
+    .project-modal .modal-content {
+        color: #E5EAF1;
+        background: #0B1D34;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+    }
+
+    .project-modal .modal-header {
+        padding: 22px 28px;
+        background: linear-gradient(120deg, #102640, #0B1D34);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .project-modal .modal-title {
+        color: #F8FAFC;
+        font-size: 1.55rem;
+        font-weight: 750;
+    }
+
+    .project-modal .btn-close {
+        filter: invert(1);
+        opacity: 0.8;
+    }
+
+    .project-modal .modal-body {
+        padding: 28px;
+    }
+
+    .project-modal-section {
+        margin-bottom: 30px;
+    }
+
+        .project-modal-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-modal-section h5 {
+            color: #7DD3FC;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+    .project-modal-description {
+        color: #C1CDDA;
+        font-size: 0.98rem;
+        line-height: 1.9;
+        white-space: pre-line;
+    }
+
+    /* Modal image carousel */
+    .project-modal-carousel {
+        background: #061426;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        .project-modal-carousel .carousel-item img {
+            display: block;
+            width: 100%;
+            height: 480px;
+            object-fit: contain;
+        }
+
+        .project-modal-carousel .carousel-control-prev,
+        .project-modal-carousel .carousel-control-next {
+            width: 10%;
+            opacity: 0.9;
+        }
+
+    /* Modal video */
+    .project-modal-video {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #061426;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        .project-modal-video iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+    .project-video-link {
+        display: inline-block;
+        margin-top: 12px;
+        color: #7DD3FC;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .project-video-link:hover {
+            color: #38BDF8;
+            text-decoration: underline;
+        }
+
+    .project-modal .modal-footer {
+        padding: 17px 28px;
+        border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .project-modal-close {
+        color: #DCE6F2;
+        background: rgba(148, 163, 184, 0.1);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 8px;
+        padding: 9px 22px;
+        font-weight: 600;
+    }
+
+        .project-modal-close:hover {
+            color: #FFFFFF;
+            background: rgba(148, 163, 184, 0.2);
+        }
+
+    .project-empty {
+        padding: 35px;
+        text-align: center;
+        color: #AAB7C7;
+        background: rgba(11, 29, 52, 0.7);
+        border: 1px dashed rgba(148, 163, 184, 0.3);
+        border-radius: 13px;
+    }
+
+    @@media (max-width: 768px) {
+        .projects-page {
+            padding-top: 15px;
+        }
+
+        .project-card-image {
+            height: 230px;
+        }
+
+        .project-modal .modal-body {
+            padding: 20px;
+        }
+
+        .project-modal-carousel .carousel-item img {
+            height: 320px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .projects-heading {
+            align-items: flex-start !important;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .add-project-btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        .project-card-body {
+            padding: 19px;
+        }
+
+        .project-modal .modal-header {
+            padding: 18px;
+        }
+
+        .project-modal .modal-title {
+            font-size: 1.2rem;
+        }
+
+        .project-modal .modal-body {
+            padding: 17px;
+        }
+
+        .project-modal-carousel .carousel-item img {
+            height: 230px;
+        }
+
+        .project-modal .modal-footer {
+            padding: 14px 17px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .project-card,
+        .project-card-image img,
+        .project-view-label,
+        .project-card-actions .btn {
+            transition: none;
+        }
+    }
+</style>
+
+<div class="container projects-page">
+
+    <div class="d-flex justify-content-between align-items-center projects-heading">
         <div>
-            <h1 class="fw-bold">My Projects</h1>
-            <p class="text-muted">
+            <h1>My Projects</h1>
+            <p>
                 A collection of projects I have developed throughout my academic journey.
             </p>
         </div>
@@ -24,7 +432,7 @@
         {
             <a asp-controller="Editor"
                asp-action="CreateProject"
-               class="btn btn-primary">
+               class="btn add-project-btn">
                 + Add Project
             </a>
         }
@@ -44,92 +452,253 @@
         </div>
     }
 
-    <div class="row">
-        @foreach (var project in Model)
-        {
-            <div class="col-md-6 mb-4">
-                <div class="card h-100 shadow-sm">
+    @if (Model.Count == 0)
+    {
+        <div class="project-empty">
+            <h4>No projects available yet.</h4>
+            <p class="mb-0">Projects will appear here once they are added.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
 
-                    @if (projectImages.TryGetValue(project.ProjectId, out var images)
-                         && images.Count > 0)
-                    {
-                        <div id="projectCarousel@(project.ProjectId)"
-                             class="carousel slide">
+            @foreach (var project in Model)
+            {
+                var images =
+                    projectImages.TryGetValue(project.ProjectId, out var projectImageList)
+                        ? projectImageList
+                        : new List<string>();
 
-                            <div class="carousel-inner">
-                                @for (int i = 0; i < images.Count; i++)
+                var modalId = $"projectModal{project.ProjectId}";
+                var carouselId = $"projectCarousel{project.ProjectId}";
+
+                var videoId = System.Text.RegularExpressions.Regex
+                    .Match(project.VideoUrl ?? "",
+                        @"(?:v=|youtu\.be/|shorts/|embed/)([A-Za-z0-9_-]{11})")
+                    .Groups[1].Value;
+
+                <div class="col-md-6">
+
+                    <div class="card project-card">
+
+                        <!-- Clickable project card -->
+                        <button type="button"
+                                class="project-open-button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#@modalId">
+
+                            <div class="project-card-image">
+
+                                @if (images.Count > 0)
                                 {
-                                    <div class="carousel-item @(i == 0 ? "active" : "")">
-                                        <img src="@images[i]"
-                                             class="d-block w-100"
-                                             style="height: 280px; object-fit: cover;"
-                                             alt="@project.ProjectName image" />
+                                    <img src="@images[0]"
+                                         alt="@project.ProjectName" />
+                                }
+                                else
+                                {
+                                    <div class="project-card-image-placeholder">
+                                        &#128193;
                                     </div>
                                 }
+
+                                <div class="project-image-overlay">
+                                    <span class="project-view-label">
+                                        View Project Details &#8599;
+                                    </span>
+                                </div>
+
                             </div>
 
-                            @if (images.Count > 1)
-                            {
-                                <button class="carousel-control-prev"
-                                        type="button"
-                                        data-bs-target="#projectCarousel@(project.ProjectId)"
-                                        data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon"></span>
-                                </button>
+                            <div class="project-card-body">
 
-                                <button class="carousel-control-next"
-                                        type="button"
-                                        data-bs-target="#projectCarousel@(project.ProjectId)"
-                                        data-bs-slide="next">
-                                    <span class="carousel-control-next-icon"></span>
-                                </button>
-                            }
-                        </div>
-                    }
+                                <h4>@project.ProjectName</h4>
 
-                    <div class="card-body">
+                                <p class="project-card-description">
+                                    @(project.Description ?? "Project description coming soon.")
+                                </p>
 
-                        <h4 class="card-title fw-bold">
-                            @project.ProjectName
-                        </h4>
+                            </div>
 
-                        <p class="text-muted">
-                            @(project.Description ?? "Project description coming soon.")
-                        </p>
-
-                        @if (!string.IsNullOrWhiteSpace(project.VideoUrl))
-                        {
-                            <a href="@project.VideoUrl"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="btn btn-outline-primary">
-                                View Project Video
-                            </a>
-                        }
+                        </button>
 
                         @if (isOwner)
                         {
-                            <div class="d-flex gap-2 mt-3">
-                                <a asp-controller="Editor"
-                                   asp-action="EditProject"
-                                   asp-route-id="@project.ProjectId"
-                                   class="btn btn-sm btn-warning">
-                                    Edit
-                                </a>
+                            <div class="project-card-body pt-0">
 
-                                <a asp-controller="Editor"
-                                   asp-action="DeleteProject"
-                                   asp-route-id="@project.ProjectId"
-                                   class="btn btn-sm btn-danger">
-                                    Delete
-                                </a>
+                                <div class="project-card-actions">
+
+                                    <a asp-controller="Editor"
+                                       asp-action="EditProject"
+                                       asp-route-id="@project.ProjectId"
+                                       class="btn project-edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <a asp-controller="Editor"
+                                       asp-action="DeleteProject"
+                                       asp-route-id="@project.ProjectId"
+                                       class="btn project-delete-btn">
+                                        Delete
+                                    </a>
+
+                                </div>
+
                             </div>
                         }
 
                     </div>
+
                 </div>
-            </div>
-        }
-    </div>
+
+                <!-- Individual project modal -->
+                <div class="modal fade project-modal"
+                     id="@modalId"
+                     tabindex="-1"
+                     aria-labelledby="projectTitle@(project.ProjectId)"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+
+                                <h4 class="modal-title"
+                                    id="projectTitle@(project.ProjectId)">
+                                    @project.ProjectName
+                                </h4>
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                </button>
+
+                            </div>
+
+                            <div class="modal-body">
+
+                                <!-- Project description -->
+                                <div class="project-modal-section">
+
+                                    <h5>About This Project</h5>
+
+                                    <p class="project-modal-description">
+                                        @(project.Description ?? "Project description coming soon.")
+                                    </p>
+
+                                </div>
+
+                                <!-- Project images -->
+                                @if (images.Count > 0)
+                                {
+                                    <div class="project-modal-section">
+
+                                        <h5>Project Screenshots</h5>
+
+                                        <div id="@carouselId"
+                                             class="carousel slide project-modal-carousel">
+
+                                            <div class="carousel-inner">
+
+                                                @for (int i = 0; i < images.Count; i++)
+                                                {
+                                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+
+                                                        <img src="@images[i]"
+                                                             alt="@project.ProjectName image @(i + 1)" />
+
+                                                    </div>
+                                                }
+
+                                            </div>
+
+                                            @if (images.Count > 1)
+                                            {
+                                                <button class="carousel-control-prev"
+                                                        type="button"
+                                                        data-bs-target="#@carouselId"
+                                                        data-bs-slide="prev"
+                                                        aria-label="Previous image">
+
+                                                    <span class="carousel-control-prev-icon"></span>
+
+                                                </button>
+
+                                                <button class="carousel-control-next"
+                                                        type="button"
+                                                        data-bs-target="#@carouselId"
+                                                        data-bs-slide="next"
+                                                        aria-label="Next image">
+
+                                                    <span class="carousel-control-next-icon"></span>
+
+                                                </button>
+                                            }
+
+                                        </div>
+
+                                    </div>
+                                }
+
+                                <!-- Project video -->
+                                @if (!string.IsNullOrWhiteSpace(project.VideoUrl))
+                                {
+                                    <div class="project-modal-section">
+
+                                        <h5>Project Demonstration</h5>
+
+                                        @if (!string.IsNullOrWhiteSpace(videoId))
+                                        {
+                                            <div class="project-modal-video">
+
+                                                <iframe src="https://www.youtube-nocookie.com/embed/@videoId"
+                                                        title="@project.ProjectName video"
+                                                        loading="lazy"
+                                                        referrerpolicy="strict-origin-when-cross-origin"
+                                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                        allowfullscreen>
+                                                </iframe>
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <p class="project-modal-description">
+                                                This video link cannot be embedded. You can open it using the link below.
+                                            </p>
+                                        }
+
+                                        <a href="@project.VideoUrl"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="project-video-link">
+                                            Open video on YouTube &#8599;
+                                        </a>
+
+                                    </div>
+                                }
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button type="button"
+                                        class="btn project-modal-close"
+                                        data-bs-dismiss="modal">
+                                    Close
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
 
 </div>

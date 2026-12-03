@@ -1,67 +1,327 @@
-﻿@model portfolio.Models.ProjectFormViewModel
+﻿
+@model portfolio.Models.ProjectFormViewModel
 
 @{
     ViewData["Title"] = "Add Project";
 }
 
-<div class="container mt-4">
-    <h1>Add Project</h1>
-    <p class="text-muted mb-4">Enter your project details and image URLs.</p>
+<style>
+    .editor-form-page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 15px 0 35px;
+    }
 
-    <form asp-action="CreateProject" method="post">
-        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    .editor-form-heading {
+        margin-bottom: 28px;
+    }
 
-        <div class="mb-3">
-            <label asp-for="ProjectName" class="form-label">Project Name</label>
-            <input asp-for="ProjectName" class="form-control"
-                   placeholder="Enter project name" />
-            <span asp-validation-for="ProjectName" class="text-danger"></span>
+    .editor-form-heading h1 {
+        color: #F8FAFC;
+        font-size: 2rem;
+        font-weight: 750;
+        margin-bottom: 9px;
+    }
+
+    .editor-form-heading p {
+        color: #AAB7C7;
+        margin: 0;
+    }
+
+    .editor-form-card {
+        background: linear-gradient(145deg, #0B1D34, #0A192B);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+    }
+
+    .editor-form-accent {
+        height: 5px;
+        background: linear-gradient(90deg, #2563EB, #38BDF8);
+    }
+
+    .editor-form-body {
+        padding: 35px;
+    }
+
+    .editor-section {
+        margin-bottom: 30px;
+    }
+
+    .editor-section-title {
+        color: #7DD3FC;
+        font-size: 1.05rem;
+        font-weight: 700;
+        padding-bottom: 12px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .editor-form-field {
+        margin-bottom: 23px;
+    }
+
+    .editor-form-label {
+        display: block;
+        color: #E5EAF1;
+        font-size: 0.92rem;
+        font-weight: 650;
+        margin-bottom: 9px;
+    }
+
+    .editor-form-input {
+        width: 100%;
+        color: #F8FAFC;
+        background: #061426;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 9px;
+        padding: 12px 15px;
+        transition: all 0.2s ease;
+    }
+
+    .editor-form-input::placeholder {
+        color: #718096;
+    }
+
+    .editor-form-input:focus {
+        color: #F8FAFC;
+        background: #061426;
+        border-color: #38BDF8;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
+
+    .editor-form-input option {
+        color: #F8FAFC;
+        background: #0B1D34;
+    }
+
+    .editor-form-help {
+        display: block;
+        color: #8FA3B9;
+        font-size: 0.84rem;
+        margin-top: 9px;
+        line-height: 1.5;
+    }
+
+    .editor-validation-summary {
+        color: #FCA5A5;
+        background: rgba(220, 38, 38, 0.12);
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        border-radius: 9px;
+        padding: 12px 16px;
+        margin-bottom: 25px;
+    }
+
+    .editor-validation-summary:empty {
+        display: none;
+    }
+
+    .editor-validation {
+        display: block;
+        color: #FCA5A5;
+        font-size: 0.85rem;
+        margin-top: 7px;
+    }
+
+    .editor-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .editor-save-button {
+        border: none;
+        border-radius: 9px;
+        padding: 12px 25px;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #2563EB, #1D4ED8);
+        font-weight: 700;
+        transition: all 0.2s ease;
+    }
+
+    .editor-save-button:hover {
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #38BDF8, #2563EB);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(37, 99, 235, 0.22);
+    }
+
+    .editor-cancel-button {
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 9px;
+        padding: 12px 25px;
+        color: #DCE6F2;
+        background: rgba(148, 163, 184, 0.08);
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .editor-cancel-button:hover {
+        color: #FFFFFF;
+        background: rgba(148, 163, 184, 0.17);
+        border-color: rgba(148, 163, 184, 0.5);
+    }
+
+    @@media (max-width: 576px) {
+        .editor-form-body {
+            padding: 25px 20px;
+        }
+
+        .editor-form-heading h1 {
+            font-size: 1.7rem;
+        }
+
+        .editor-form-actions > * {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="container editor-form-page">
+
+    <div class="editor-form-heading">
+        <h1>Add Project</h1>
+        <p>Enter your project details and image URLs.</p>
+    </div>
+
+    <div class="editor-form-card">
+
+        <div class="editor-form-accent"></div>
+
+        <div class="editor-form-body">
+
+            <form asp-action="CreateProject" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="editor-validation-summary">
+                </div>
+
+                <div class="editor-section">
+
+                    <h3 class="editor-section-title">
+                        Project Information
+                    </h3>
+
+                    <div class="editor-form-field">
+                        <label asp-for="ProjectName" class="editor-form-label">
+                            Project Name
+                        </label>
+
+                        <input asp-for="ProjectName"
+                               class="editor-form-input"
+                               placeholder="Enter project name" />
+
+                        <span asp-validation-for="ProjectName"
+                              class="editor-validation"></span>
+                    </div>
+
+                    <div class="editor-form-field">
+                        <label asp-for="CourseId" class="editor-form-label">
+                            Course
+                        </label>
+
+                        <select asp-for="CourseId"
+                                asp-items="ViewBag.Courses"
+                                class="editor-form-input">
+                            <option value="">-- Select Course --</option>
+                        </select>
+
+                        <span asp-validation-for="CourseId"
+                              class="editor-validation"></span>
+                    </div>
+
+                    <div class="editor-form-field">
+                        <label asp-for="Description" class="editor-form-label">
+                            Description
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="editor-form-input"
+                                  rows="5"
+                                  placeholder="Describe your project"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="editor-validation"></span>
+                    </div>
+
+                </div>
+
+                <div class="editor-section">
+
+                    <h3 class="editor-section-title">
+                        Project Video
+                    </h3>
+
+                    <div class="editor-form-field">
+                        <label asp-for="VideoUrl" class="editor-form-label">
+                            Video URL
+                        </label>
+
+                        <input asp-for="VideoUrl"
+                               class="editor-form-input"
+                               placeholder="https://www.youtube.com/watch?v=..." />
+
+                        <span asp-validation-for="VideoUrl"
+                              class="editor-validation"></span>
+
+                        <small class="editor-form-help">
+                            Add a YouTube link if you have a video demonstration of your project.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="editor-section">
+
+                    <h3 class="editor-section-title">
+                        Project Images
+                    </h3>
+
+                    <div class="editor-form-field">
+                        <label asp-for="ImageUrls" class="editor-form-label">
+                            Project Image URLs
+                        </label>
+
+                        <textarea asp-for="ImageUrls"
+                                  class="editor-form-input"
+                                  rows="6"
+                                  placeholder="Paste one image URL per line"></textarea>
+
+                        <span asp-validation-for="ImageUrls"
+                              class="editor-validation"></span>
+
+                        <small class="editor-form-help">
+                            Enter one public image URL per line. You can add multiple images.
+                            Make sure your image links are publicly accessible.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="editor-form-actions">
+
+                    <button type="submit" class="editor-save-button">
+                        Save Project
+                    </button>
+
+                    <a asp-controller="Projects"
+                       asp-action="Index"
+                       class="editor-cancel-button">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
         </div>
-
-        <div class="mb-3">
-            <label asp-for="CourseId" class="form-label">Course</label>
-            <select asp-for="CourseId"
-                    asp-items="ViewBag.Courses"
-                    class="form-select">
-                <option value="">-- Select Course --</option>
-            </select>
-            <span asp-validation-for="CourseId" class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label">Description</label>
-            <textarea asp-for="Description" class="form-control"
-                      rows="4"
-                      placeholder="Describe your project"></textarea>
-            <span asp-validation-for="Description" class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="VideoUrl" class="form-label">Video URL</label>
-            <input asp-for="VideoUrl" class="form-control"
-                   placeholder="https://www.youtube.com/watch?v=..." />
-            <span asp-validation-for="VideoUrl" class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="ImageUrls" class="form-label">Project Image URLs</label>
-            <textarea asp-for="ImageUrls" class="form-control"
-                      rows="6"
-                      placeholder="Paste one image URL per line"></textarea>
-            <span asp-validation-for="ImageUrls" class="text-danger"></span>
-            <small class="text-muted">
-                Enter one public image URL per line. You can add multiple images.
-            </small>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Save Project</button>
-
-        <a asp-controller="Projects"
-           asp-action="Index"
-           class="btn btn-outline-secondary">
-            Cancel
-        </a>
-    </form>
+    </div>
 </div>
 
 @section Scripts {

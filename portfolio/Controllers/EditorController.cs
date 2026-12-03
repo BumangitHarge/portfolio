@@ -58,7 +58,7 @@ public class EditorController : Controller
         {
             await _courseRepository.AddAsync(course);
             TempData["Success"] = "Course added successfully.";
-            return RedirectToAction(nameof(Courses));
+            return RedirectToAction("Index", "Courses");
         }
         catch (PostgresException ex) when (
             ex.SqlState == "23505" ||
@@ -96,7 +96,7 @@ public class EditorController : Controller
             await _courseRepository.UpdateAsync(course);
 
             TempData["Success"] = "Course updated successfully.";
-            return RedirectToAction(nameof(Courses));
+            return RedirectToAction("Index", "Courses");
         }
         catch (PostgresException ex) when (
             ex.SqlState == "23505" ||
@@ -143,7 +143,7 @@ public class EditorController : Controller
                 "This course cannot be deleted because it is linked to an existing project.";
         }
 
-        return RedirectToAction(nameof(Courses));
+        return RedirectToAction("Index", "Courses");
     }
 
     // PROJECT MANAGEMENT
@@ -190,7 +190,7 @@ public class EditorController : Controller
                 imageUrls);
 
             TempData["Success"] = "Project added successfully.";
-            return RedirectToAction(nameof(Projects));
+            return RedirectToAction("Index", "Projects");
         }
         catch (PostgresException ex) when (
             ex.SqlState == "23503" ||
@@ -261,7 +261,7 @@ public class EditorController : Controller
                 imageUrls);
 
             TempData["Success"] = "Project updated successfully.";
-            return RedirectToAction(nameof(Projects));
+            return RedirectToAction("Index", "Projects");
         }
         catch (KeyNotFoundException)
         {
@@ -302,7 +302,7 @@ public class EditorController : Controller
 
         TempData["Success"] = "Project deleted successfully.";
 
-        return RedirectToAction(nameof(Projects));
+        return RedirectToAction("Index", "Projects");
     }
 
     // HELPER METHODS
